@@ -1,0 +1,640 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .iv-root {
+    background: #141B25;
+    color: #E8DEC8;
+    font-family: 'DM Sans', sans-serif;
+    padding: 40px 32px;
+    min-height: 100vh;
+  }
+
+  .cover {
+    text-align: center;
+    padding: 48px 0 56px;
+    border-bottom: 1px solid #2E3A4A;
+    margin-bottom: 48px;
+  }
+
+  .cover-tag {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #B8924A;
+    margin-bottom: 12px;
+  }
+
+  .cover-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 280px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .cover-title img {
+    height: 900px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .cover-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #7A8A99;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+  }
+
+  .section {
+    margin-bottom: 52px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #B8924A;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #2E3A4A;
+  }
+
+  /* LOGO SECTION */
+  .logo-area {
+    background: #1A2535;
+    border: 1px solid #2E3A4A;
+    border-radius: 12px;
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .logo-variant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-box {
+    width: 420px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-box.dark { background: #141B25; border: 1px solid #2E3A4A; }
+  .logo-box.light { background: #F5F0E8; border: 1px solid #DDD; }
+
+  .logo-img {
+    height: 400px;
+    width: auto;
+    object-fit: contain;
+  }
+
+
+  .logo-caption {
+    font-size: 11px;
+    color: #5A6A7A;
+    letter-spacing: 0.08em;
+  }
+
+  /* CORES */
+  .colors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+
+  .color-swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #2E3A4A;
+  }
+
+  .swatch-block {
+    height: 64px;
+  }
+
+  .swatch-info {
+    background: #1A2535;
+    padding: 10px 12px;
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: #E8DEC8;
+    margin-bottom: 2px;
+  }
+
+  .swatch-hex {
+    font-size: 10px;
+    color: #5A6A7A;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .swatch-role {
+    font-size: 10px;
+    color: #B8924A;
+    margin-top: 2px;
+  }
+
+  /* TIPOGRAFIA */
+  .typo-section {
+    background: #1A2535;
+    border: 1px solid #2E3A4A;
+    border-radius: 12px;
+    padding: 32px;
+  }
+
+  .typo-row {
+    padding: 20px 0;
+    border-bottom: 1px solid #2E3A4A;
+  }
+  .typo-row:last-child { border-bottom: none; }
+
+  .typo-meta {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5A6A7A;
+    margin-bottom: 8px;
+  }
+
+  .t-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #D4A843, #F0C96A, #B8924A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+
+  .t-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: #E8DEC8;
+  }
+
+  .t-body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #A0B0BE;
+    line-height: 1.7;
+  }
+
+  .t-caption {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: #5A6A7A;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .t-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #D4A843;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* TOM DE VOZ */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .voice-card {
+    background: #1A2535;
+    border: 1px solid #2E3A4A;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .voice-card.do { border-left: 3px solid #B8924A; }
+  .voice-card.dont { border-left: 3px solid #3A4A5A; }
+
+  .voice-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .voice-tag.do { color: #B8924A; }
+  .voice-tag.dont { color: #5A6A7A; }
+
+  .voice-item {
+    font-size: 13px;
+    color: #A0B0BE;
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .voice-item::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .voice-card.do .voice-item::before { background: #B8924A; }
+  .voice-card.dont .voice-item::before { background: #3A4A5A; }
+
+  /* COMPONENTES */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .comp-card {
+    background: #1A2535;
+    border: 1px solid #2E3A4A;
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .comp-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5A6A7A;
+    margin-bottom: 16px;
+  }
+
+  /* Botão primário */
+  .btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #D4A843, #B8924A);
+    color: #141B25;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 11px 24px;
+    border-radius: 4px;
+    border: none;
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    background: transparent;
+    color: #D4A843;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 4px;
+    border: 1px solid #B8924A;
+  }
+
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: #A0B0BE;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    padding: 10px 0;
+    border: none;
+    text-decoration: underline;
+    text-decoration-color: #3A4A5A;
+  }
+
+  /* Badge / Pill */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .badge-gold { background: rgba(212,168,67,0.15); color: #D4A843; border: 1px solid rgba(212,168,67,0.3); }
+  .badge-dark { background: #0E1520; color: #7A8A99; border: 1px solid #2E3A4A; }
+
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: #2E3A4A; }
+  .divider-text { font-size: 10px; color: #5A6A7A; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* Métricas */
+  .metric-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .metric-box {
+    background: #0E1520;
+    border: 1px solid #2E3A4A;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #D4A843, #F0C96A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .metric-desc {
+    font-size: 10px;
+    color: #5A6A7A;
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Barra de gradiente */
+  .gradient-bar {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #141B25 0%, #B8924A 40%, #F0C96A 65%, #B8924A 85%, #141B25 100%);
+    margin: 24px 0;
+  }
+
+  /* Textura / padrão */
+  .pattern-demo {
+    height: 60px;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      rgba(212,168,67,0.06) 6px,
+      rgba(212,168,67,0.06) 7px
+    );
+    border-radius: 6px;
+    border: 1px solid #2E3A4A;
+    margin-top: 8px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #2E3A4A;
+    text-align: center;
+    font-size: 11px;
+    color: #3A4A5A;
+    letter-spacing: 0.1em;
+  }
+
+  .footer span {
+    color: #B8924A;
+  }
+</style>
+
+<div class="iv-root">
+
+  <div class="cover">
+    <div class="cover-tag">Identidade Visual · 2026</div>
+    <div class="cover-title">
+      <img src="assets/logos/svg/LOGO COMPLETO - OURO MÉTALICO - %23D4A843.svg" alt="Actos Logo Gold">
+    </div>
+    <div class="cover-sub">Soluções digitais que geram crescimento</div>
+  </div>
+
+  <!-- LOGOTIPO -->
+  <div class="section">
+    <div class="section-label">01 · Logotipo</div>
+    <div class="logo-area">
+      <div class="logo-variant">
+        <div class="logo-box dark">
+          <img src="assets/logos/svg/LOGO COMPLETO - OURO MÉTALICO - %23D4A843.svg" class="logo-img" alt="Actos Logo Gold">
+        </div>
+        <span class="logo-caption">Versão principal · fundo escuro</span>
+      </div>
+      <div class="logo-variant">
+        <div class="logo-box light">
+          <img src="assets/logos/svg/LOGO COMPLETO - PRETO - %230000.svg" class="logo-img" alt="Actos Logo Black">
+        </div>
+        <span class="logo-caption">Versão alternativa · fundo claro</span>
+      </div>
+    </div>
+    <div style="margin-top:14px; font-size:12px; color:#5A6A7A; line-height:1.7; padding: 0 4px;">
+      O "A" integra a silhueta de um cavalo — símbolo de força, movimento e precisão estratégica. A tipografia serifada em dourado metálico transmite solidez, autoridade e posicionamento premium.
+    </div>
+  </div>
+
+  <!-- PALETA DE CORES -->
+  <div class="section">
+    <div class="section-label">02 · Paleta de cores</div>
+    <div class="colors-grid">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#141B25;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Noite Profunda</div>
+          <div class="swatch-hex">#141B25</div>
+          <div class="swatch-role">Fundo principal</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#1A2535;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Azul Escuro</div>
+          <div class="swatch-hex">#1A2535</div>
+          <div class="swatch-role">Superfícies / cards</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:linear-gradient(135deg,#D4A843,#F0C96A,#B8924A);"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Ouro Metálico</div>
+          <div class="swatch-hex">#D4A843</div>
+          <div class="swatch-role">Cor de marca / CTA</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#B8924A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Ouro Escuro</div>
+          <div class="swatch-hex">#B8924A</div>
+          <div class="swatch-role">Acentos / bordas</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#E8DEC8;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Creme</div>
+          <div class="swatch-hex">#E8DEC8</div>
+          <div class="swatch-role">Texto principal</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#A0B0BE;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Ardósia</div>
+          <div class="swatch-hex">#A0B0BE</div>
+          <div class="swatch-role">Texto secundário</div>
+        </div>
+      </div>
+    </div>
+    <div class="gradient-bar" style="margin-top:20px;"></div>
+  </div>
+
+  <!-- TIPOGRAFIA -->
+  <div class="section">
+    <div class="section-label">03 · Tipografia</div>
+    <div class="typo-section">
+      <div class="typo-row">
+        <div class="typo-meta">Display · Playfair Display 700</div>
+        <div class="t-display">Soluções que crescem.</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta">Título · Playfair Display 400</div>
+        <div class="t-heading">Desenvolvimento digital sob medida</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta">Corpo · DM Sans 400</div>
+        <div class="t-body">A Actos transforma ideias em produtos digitais que geram resultado real para o negócio do cliente.</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta">CTA · DM Sans 500 uppercase</div>
+        <div class="t-cta">Solicitar diagnóstico gratuito →</div>
+      </div>
+      <div class="typo-row">
+        <div class="typo-meta">Caption · DM Sans 300</div>
+        <div class="t-caption">Fundada em 2026 · Lins, São Paulo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTES -->
+  <div class="section">
+    <div class="section-label">04 · Componentes</div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-label">Botões</div>
+        <div class="btn-row">
+          <div class="btn-primary">Falar agora</div>
+          <div class="btn-secondary">Ver projetos</div>
+        </div>
+        <div class="btn-row">
+          <div class="btn-ghost">Saiba mais</div>
+        </div>
+      </div>
+      <div class="comp-card">
+        <div class="comp-label">Badges / Pills</div>
+        <div class="badge-row">
+          <span class="badge badge-gold">Sites</span>
+          <span class="badge badge-gold">Landing Pages</span>
+          <span class="badge badge-dark">Sistemas</span>
+          <span class="badge badge-dark">Apps</span>
+        </div>
+        <div class="divider" style="margin-top:16px;">
+          <div class="divider-line"></div>
+          <div class="divider-text">Serviços</div>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <div class="comp-card" style="grid-column: span 2;">
+        <div class="comp-label">Métricas de resultado</div>
+        <div class="metric-row">
+          <div class="metric-box">
+            <div class="metric-num">R$ 3.5k</div>
+            <div class="metric-desc">ticket médio site</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">R$ 1.0k</div>
+            <div class="metric-desc">ticket médio landing</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num">R$ 10k+</div>
+            <div class="metric-desc">sistemas complexos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOM DE VOZ -->
+  <div class="section">
+    <div class="section-label">05 · Tom de voz</div>
+    <div class="voice-grid">
+      <div class="voice-card do">
+        <div class="voice-tag do">Use</div>
+        <div class="voice-item">Direto e orientado a resultado</div>
+        <div class="voice-item">Linguagem de negócios, sem jargão técnico</div>
+        <div class="voice-item">Frases curtas e claras</div>
+        <div class="voice-item">Foco no problema do cliente</div>
+      </div>
+      <div class="voice-card dont">
+        <div class="voice-tag dont">Evite</div>
+        <div class="voice-item">Termos genéricos ("solução inovadora")</div>
+        <div class="voice-item">Excesso de linguagem técnica</div>
+        <div class="voice-item">Tom informal ou descontraído demais</div>
+        <div class="voice-item">Promessas vagas sem embasamento</div>
+      </div>
+    </div>
+    <div style="margin-top:16px; background:#1A2535; border:1px solid #2E3A4A; border-left: 3px solid #B8924A; border-radius:8px; padding:16px 20px;">
+      <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:#B8924A; margin-bottom:8px;">Exemplo de copy</div>
+      <div style="font-family:'Playfair Display',serif; font-size:17px; color:#E8DEC8; line-height:1.5;">"Seu negócio precisa de estrutura digital para crescer. A Actos entrega — sem complicação."</div>
+    </div>
+  </div>
+
+  <!-- PADRÃO VISUAL -->
+  <div class="section">
+    <div class="section-label">06 · Textura e padrão</div>
+    <div class="pattern-demo"></div>
+    <div style="margin-top: 10px; font-size:12px; color:#5A6A7A;">Padrão sutil de linhas diagonais em dourado — usado como elemento de fundo em seções de destaque.</div>
+  </div>
+
+  <div class="footer">
+    <span>ACTOS</span> · Identidade Visual 2026 · Lins, São Paulo
+  </div>
+
+</div>
